@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Traducteur Anglais - Français</title>
+</head>
+<body>
+
+<h1>Traducteur Anglais - Français</h1>
+
+<?php if ($error): ?>
+    <p style="color:red;"><?= $error ?></p>
+<?php endif; ?>
+
+<?php if ($result): ?>
+
+    <p><b>Mot :</b> <?= htmlspecialchars($result['original']) ?></p>
+    <p><b>Traduction :</b> <?= htmlspecialchars($result['translation']) ?></p>
+    <p><a href="<?= $_SERVER['PHP_SELF'] ?>">Nouvelle traduction</a></p>
+
+<?php else: ?>
+
+    <form method="post">
+
+        <input type="text" name="word" value="<?= htmlspecialchars($word) ?>"
+               placeholder="Mot à traduire"><br>
+
+        <select name="direction">
+            <option value="">-- Choisir --</option>
+            <option value="toEnglish" <?= $direction==='toEnglish'?'selected':'' ?>>
+                français → anglais
+            </option>
+            <option value="toFrench" <?= $direction==='toFrench'?'selected':'' ?>>
+                anglais → français
+            </option>
+        </select><br>
+
+        <button>Traduire</button>
+    </form>
+
+    <?php if ($unknown): ?>
+        <h3>Mot inconnu</h3>
+        <p>Mots disponibles :</p>
+        <ul>
+            <?php foreach ($knownList as $k): ?>
+                <li><?= htmlspecialchars($k) ?></li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
+
+<?php endif; ?>
+
+</body>
+</html>
